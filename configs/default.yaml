@@ -1,0 +1,44 @@
+# CVAE 训练配置
+
+data:
+  h5_path: "grid_data.h5"
+  resolution: 64
+  batch_size: 4
+  num_workers: 0
+
+model:
+  in_channels: 2
+  latent_dim: 128
+  condition_dim: 2
+  condition_embed_dim: 64
+  base_channels: 32
+
+training:
+  epochs: 80
+  lr: 1.0e-4
+  lr_min: 1.0e-6
+  grad_clip: 1.0
+  grad_accumulation_steps: 1
+
+  # Beta warmup: 前 warmup_epochs 个 epoch beta=0, 之后线性增长到 beta_max
+  beta_max: 1.0e-3
+  beta_warmup_epochs: 10
+
+  # 材料区域掩码权重
+  mask_weight: 5.0
+
+  # 日志和保存
+  log_interval: 20          # 每 N 个 batch 打印一次
+  save_interval: 20         # 每 N 个 epoch 保存 checkpoint
+  vis_interval: 20          # 每 N 个 epoch 可视化重建效果
+
+  # 早停 (基于验证集)
+  patience: 25
+
+output:
+  dir: "outputs"
+  checkpoint_dir: "outputs/checkpoints"
+  log_dir: "outputs/logs"
+  figure_dir: "outputs/figures"
+
+seed: 42

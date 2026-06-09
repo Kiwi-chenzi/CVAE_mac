@@ -1,0 +1,11 @@
+torch
+torchvision
+torchaudio
+numpy
+h5py
+matplotlib
+scipy
+scikit-learn
+pyyaml
+tqdm
+tensorboard
