@@ -21,6 +21,7 @@ outputs/logs/
 outputs/checkpoints/
 outputs/predictions/
 outputs/condition_only_smoke/
+outputs/latent_regressor_smoke*/
 
 # Notebook/runtime noise
 .ipynb_checkpoints/

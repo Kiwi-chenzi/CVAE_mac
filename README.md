@@ -26,6 +26,12 @@ for `z`, Relative L2 rises to about 27% to 37%. This means the trained decoder
 and latent representation are useful, but the inference-time prior is not yet
 condition-aware enough for strict fast prediction.
 
+The newest follow-up experiment adds a post-hoc condition-aware latent
+regressor. It encodes training cases to latent means, learns
+`(thickness, angle) -> z`, and reuses the existing decoder. This reduces
+condition-only Relative L2 to about 10% to 14%, which strongly supports the
+Conditional Prior CVAE direction.
+
 The next research direction is therefore a Conditional Prior CVAE:
 
 ```text
@@ -41,11 +47,13 @@ condition without encoding the ground-truth field.
 - `evaluate.py`: reconstruction-style CVAE evaluation.
 - `evaluate_pod_ffx.py`: fair POD+FFX baseline evaluation.
 - `evaluate_condition_only.py`: condition-only CVAE evaluation.
+- `evaluate_latent_regressor.py`: post-hoc condition-aware latent regressor.
 - `predict.py`: single-condition prediction utility.
 - `configs/default.yaml`: default CVAE training configuration.
 - `EXPERIMENT_REPORT.md`: original CVAE experiment report.
 - `汇报材料_POD_FFX_vs_CVAE/`: packaged POD+FFX vs CVAE group-meeting materials.
 - `outputs/condition_only/`: latest condition-only evaluation tables and figures.
+- `outputs/latent_regressor/`: latest condition-aware latent bridge results.
 
 ## Data and Large Artifacts
 
@@ -83,6 +91,7 @@ For a quick smoke test:
 ## Latest Group-meeting Story
 
 The current CVAE should be presented as a strong representation/reconstruction
-model, not yet a fully solved condition-only predictor. This is a productive
-research finding: it motivates learning a condition-dependent latent prior as
-the next model improvement.
+model. Standard prior sampling is not yet enough for strict condition-only
+prediction, but a lightweight condition-aware latent regressor already closes
+most of the gap. This motivates replacing the post-hoc regressor with an
+end-to-end conditional prior network in the next model version.

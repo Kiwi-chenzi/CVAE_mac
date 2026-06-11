@@ -39,6 +39,31 @@ Interpretation: the current CVAE learns a useful latent representation and
 decoder, but the standard normal prior used at inference time is too weak for
 strict condition-only prediction.
 
+## Latest progress for the next group meeting
+
+We implemented a post-hoc condition-aware latent bridge in
+`evaluate_latent_regressor.py`.
+
+Protocol:
+
+1. Use the existing CVAE encoder to map training fields to latent means.
+2. Fit lightweight regressors from `(thickness, angle)` to latent `z`.
+3. Select the best regressor on the validation split.
+4. Decode predicted latent vectors with the existing CVAE decoder.
+
+Best validation candidate: `kernel_ridge_rbf`.
+
+| Split | Reconstruction upper bound | Prior sample mean | Latent regressor |
+|---|---:|---:|---:|
+| val | 6.42% | 37.23% | 10.25% |
+| test_angle | 6.23% | 33.26% | 9.61% |
+| test_thickness | 10.73% | 30.99% | 13.55% |
+| test_both | 10.94% | 26.67% | 12.66% |
+
+Interpretation: most of the condition-only prediction gap comes from using an
+uninformed standard normal prior at inference. A condition-aware latent code
+already recovers much of the lost accuracy without retraining the 3D CVAE.
+
 ## Recommended next optimization
 
 Implement a Conditional Prior CVAE:
@@ -56,6 +81,9 @@ between encoder-side reconstruction and condition-only inference.
 
 ## Files to use for the next group meeting
 
+- `outputs/latent_regressor/group_meeting_latent_regressor_summary.md`
+- `outputs/latent_regressor/fig_latent_regressor_vs_prior.png`
+- `outputs/latent_regressor/fig_latent_regressor_by_thickness.png`
 - `outputs/condition_only/group_meeting_condition_only_summary.md`
 - `outputs/condition_only/fig_split_rel_l2_comparison.png`
 - `outputs/condition_only/fig_condition_only_by_thickness.png`
